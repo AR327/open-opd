@@ -122,6 +122,7 @@ const createWindow = async () => {
 const connectDB = async (): Promise<mssql.ConnectionPool> => {
   return new Promise((resolve, reject) => {
     const sqlConfig = {
+      // Local development defaults. Change these for your own SQL Server.
       user: 'sa',
       password: '123456',
       database: 'open_opd',

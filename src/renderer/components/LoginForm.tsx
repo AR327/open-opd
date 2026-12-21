@@ -71,8 +71,8 @@ const LoginForm = () => {
   return (
     <Formik
       initialValues={{
-        identifier: '01521517533',
-        password: '1234567',
+        identifier: '01700000000',
+        password: 'demo1234',
       }}
       validationSchema={Yup.object({
         identifier: Yup.string()
@@ -93,27 +93,24 @@ const LoginForm = () => {
           <h1 className="text-3xl text-center">Login As</h1>
           <div className="tabs my-7">
             <button
-              className={`tab tab-bordered ${
-                userType === UserTypes.RECEPTIONIST ? 'tab-active' : ''
-              }`}
+              className={`tab tab-bordered ${userType === UserTypes.RECEPTIONIST ? 'tab-active' : ''
+                }`}
               type="button"
               onClick={() => setUserType(UserTypes.RECEPTIONIST)}
             >
               Receptionist
             </button>
             <button
-              className={`tab tab-bordered ${
-                userType === UserTypes.DOCTOR ? 'tab-active' : ''
-              }`}
+              className={`tab tab-bordered ${userType === UserTypes.DOCTOR ? 'tab-active' : ''
+                }`}
               type="button"
               onClick={() => setUserType(UserTypes.DOCTOR)}
             >
               Doctor
             </button>
             <button
-              className={`tab tab-bordered ${
-                userType === UserTypes.MANAGER ? 'tab-active' : ''
-              }`}
+              className={`tab tab-bordered ${userType === UserTypes.MANAGER ? 'tab-active' : ''
+                }`}
               type="button"
               onClick={() => setUserType(UserTypes.MANAGER)}
             >
