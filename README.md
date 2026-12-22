@@ -61,4 +61,4 @@ To test a booking, use the demo patient's phone number, `01700000010`.
 - Passwords are stored as plain text and queries are built from strings. A real system would need hashed passwords and parameterized queries.
 
 ## Project history
-This repository was uploaded in December 2026 from a local copy, so it doesn't show the original development history. The original database script and build configuration were missing. They were restored that month, along with a login fix, with assistance from Claude (Anthropic).
+This repository was uploaded in December 2026 from a local copy, so it doesn't show the original development history. The original database script and build configuration were missing. They were restored that month.
