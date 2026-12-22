@@ -10,6 +10,7 @@ export const LOGIN_QUERY = (
           SELECT first_name, last_name, age, gender, phone_number, user_type, user_key, joining_date, nid, u_id from Users
           INNER JOIN Receptionist ON Users.user_key = Receptionist.r_id
           WHERE phone_number = '${phone_number}' AND passcode = '${passcode}'
+          AND user_type = 'receptionist'
           `;
       break;
     case 'Doctor':
@@ -19,6 +20,7 @@ export const LOGIN_QUERY = (
           SELECT first_name, last_name, age, gender, phone_number, user_type, user_key, joining_date, nid, u_id from Users
           INNER JOIN Manager ON Users.user_key = Manager.m_id
           WHERE phone_number = '${phone_number}' AND passcode = '${passcode}'
+          AND user_type = 'manager'
           `;
       break;
     default:

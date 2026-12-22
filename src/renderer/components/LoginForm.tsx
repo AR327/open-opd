@@ -13,6 +13,13 @@ interface LoginResponse extends User {
   designation?: string;
 }
 
+// Demo accounts, filled in to match the selected tab
+const DEMO_PHONES = {
+  Receptionist: '01700000001',
+  Doctor: '01700000002',
+  Manager: '01700000000',
+};
+
 enum UserTypes {
   RECEPTIONIST = 'Receptionist',
   DOCTOR = 'Doctor',
@@ -70,8 +77,9 @@ const LoginForm = () => {
 
   return (
     <Formik
+      enableReinitialize
       initialValues={{
-        identifier: '01700000000',
+        identifier: DEMO_PHONES[userType],
         password: 'demo1234',
       }}
       validationSchema={Yup.object({

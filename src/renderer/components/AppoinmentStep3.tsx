@@ -12,7 +12,7 @@ interface PatientSearchResponse {
   name: string;
   age: number;
   gender: string;
-  phoneNumber: string;
+  phone_number: string;
 }
 
 function AppoinmentStep3({
@@ -33,29 +33,22 @@ function AppoinmentStep3({
   useEffect(() => {
     window.electron.ipcRenderer.on(Channels.SEARCH_PATIENT_RESPONSE, (res) => {
       console.log(res);
-      setPatient((res as Array<Array<PatientSearchResponse>>)[0][0]);
+      const found = (res as Array<Array<PatientSearchResponse>>)[0][0];
+      setPatient(found);
       setAppointment((prev) => ({
         ...prev,
-        p_id: patient?.p_id,
-        p_name: patient?.name,
-        p_age: patient?.age,
-        p_gender: patient?.gender,
-        p_phoneNumber: patient?.phoneNumber,
+        p_id: found.p_id,
+        p_name: found.name,
+        p_age: found.age,
+        p_gender: found.gender,
+        p_phone: found.phone_number,
       }));
     });
 
     return () => {
       window.electron.ipcRenderer.remove(Channels.SEARCH_PATIENT_RESPONSE);
     };
-  }, [
-    appointment.d_id,
-    patient?.age,
-    patient?.gender,
-    patient?.name,
-    patient?.p_id,
-    patient?.phoneNumber,
-    setAppointment,
-  ]);
+  }, [setAppointment]);
 
   const lookup = (phone: string) => {
     window.electron.ipcRenderer.sendMessage(Channels.SEARCH_PATIENT_REQUEST, [
@@ -66,7 +59,7 @@ function AppoinmentStep3({
     <div className="p-10">
       <div className="flex">
         <Formik
-          initialValues={{ phone: '01787774055' }}
+          initialValues={{ phone: '01700000010' }}
           validationSchema={Yup.object({
             phone: Yup.string()
               .matches(phoneRegx, 'Invalid phone number')
